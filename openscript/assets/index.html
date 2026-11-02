@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSN PICTURES | Cinematic Short Films</title>
+  <link rel="icon" href="./SSN PICTURES-.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <style>
+    :root {
+      --primary-color: #E50914;
+      --secondary-color: #FFFFFF;
+      --background-color: #000000;
+      --text-color: #F5F5F1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    /* Preloader */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--background-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .animated-gradient-text {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 3.5rem;
+        letter-spacing: 5px;
+        font-weight: bold;
+        position: relative;
+        padding: 1.5rem 3rem;
+    }
+
+    .gradient-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: linear-gradient(120deg, var(--primary-color), #ff8a8a, var(--primary-color));
+        background-size: 300% 100%;
+        animation: gradient 4s linear infinite;
+        border-radius: 1.25rem;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .gradient-overlay::before {
+        content: '';
+        position: absolute;
+        width: calc(100% - 4px);
+        height: calc(100% - 4px);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background-color: var(--background-color);
+        border-radius: inherit;
+        z-index: -1;
+    }
+
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .text-content {
+        display: inline-block;
+        position: relative;
+        z-index: 2;
+        background-image: linear-gradient(120deg, var(--primary-color), #ff8a8a, var(--primary-color));
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradient 4s linear infinite;
+    }
+
+    /* Header & Nav */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease;
+    }
+
+    header.scrolled {
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+    }
+    
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--primary-color);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      font-family: 'Roboto', sans-serif;
+      color: var(--secondary-color);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: bold;
+      position: relative;
+      transition: color 0.3s;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-color);
+      transition: width 0.3s;
+    }
+    
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1a0808 0%, #080808 60%, #000000 100%);
+    }
+
+    .hero-content {
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      line-height: 1.1;
+      color: var(--secondary-color);
+      letter-spacing: 3px;
+    }
+    
+    .hero-title .char {
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: var(--secondary-color);
+      margin-top: 1rem;
+    }
+
+    /* General Section Styling */
+    .section {
+      padding: 6rem 5%;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--primary-color);
+      letter-spacing: 2px;
+    }
+    
+    /* Stats Section */
+    .stats-grid {
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .stat-item .count-up-text {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 4rem;
+        color: var(--primary-color);
+    }
+
+    .stat-item .stat-label {
+        font-size: 1.2rem;
+        color: var(--text-color);
+        margin-top: 0.5rem;
+    }
+
+    /* About Section */
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .about-image {
+      flex: 1;
+      text-align: center;
+    }
+    
+    .about-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    
+    /* Films Section */
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .film-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    
+    .film-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .film-card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .film-card:hover .film-card-overlay {
+      opacity: 1;
+    }
+
+    .film-card:hover img {
+      transform: scale(1.1);
+    }
+    
+    .film-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--secondary-color);
+      margin-bottom: 0.5rem;
+      transform: translateY(20px);
+      transition: transform 0.4s ease;
+    }
+    
+    .film-card:hover h3 {
+      transform: translateY(0);
+    }
+
+    .film-links a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: bold;
+      margin-right: 1rem;
+      transform: translateY(20px);
+      transition: transform 0.4s ease 0.1s;
+      display: inline-block;
+    }
+    
+    .film-card:hover .film-links a {
+      transform: translateY(0);
+    }
+
+    /* Team Section */
+    .team-grid {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .team-member {
+      text-align: center;
+    }
+
+    .team-member p {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+
+    /* Contact Section */
+    .contact-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .contact-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .contact-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: var(--secondary-color);
+      padding: 1rem 2.5rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      border: 2px solid var(--primary-color);
+    }
+    
+    .cta-button:hover {
+      background-color: #ff3b45;
+      border-color: #ff3b45;
+    }
+    
+    /* New Secondary Button Style */
+    .cta-button-secondary {
+        background-color: transparent;
+        color: var(--secondary-color);
+        border: 2px solid var(--secondary-color);
+    }
+    
+    .cta-button-secondary:hover {
+        background-color: var(--secondary-color);
+        color: var(--background-color);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #222;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 4rem;
+      }
+      .about-content {
+        flex-direction: column;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preloader">
+    <div class="animated-gradient-text">
+        <div class="gradient-overlay"></div>
+        <span class="text-content">SSN PICTURES</span>
+    </div>
+  </div>
+  
+  <header>
+    <a href="#" class="logo">SSN PICTURES</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#films">Films</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">
+          <span class="char">L</span><span class="char">i</span><span class="char">g</span><span class="char">h</span><span class="char">t</span><span class="char">s</span><span class="char">.</span><span class="char">&nbsp;</span><span class="char">C</span><span class="char">a</span><span class="char">m</span><span class="char">e</span><span class="char">r</span><span class="char">a</span><span class="char">.</span><span class="char">&nbsp;</span>
+          <br>
+          <span class="char">E</span><span class="char">n</span><span class="char">t</span><span class="char">e</span><span class="char">r</span><span class="char">t</span><span class="char">a</span><span class="char">i</span><span class="char">n</span><span class="char">m</span><span class="char">e</span><span class="char">n</span><span class="char">t</span><span class="char">.</span>
+      </h1>
+      <p class="hero-subtitle">Crafting stories that captivate and inspire.</p>
+    </div>
+  </section>
+
+  <main>
+    <section id="stats" class="section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span id="films-count" class="count-up-text">0</span>
+                <p class="stat-label">Short Films</p>
+            </div>
+            <div class="stat-item">
+                <span id="team-count" class="count-up-text">0</span>
+                <p class="stat-label">Team Members</p>
+            </div>
+            <div class="stat-item">
+                <span id="subs-count" class="count-up-text">0</span>
+                <p class="stat-label">YouTube Subscribers</p>
+            </div>
+        </div>
+    </section>
+  
+    <section id="about" class="section">
+      <h2 class="section-title">Who We Are</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>SSN PICTURES is your ultimate destination for short films, fun content, and pure entertainment. From gripping stories and emotional rollercoasters to laugh-out-loud moments and creative twists, we bring you bite-sized cinema with a big impact. Whether you're into drama, comedy, thrillers, or feel-good vibes, there's something here for everyone.</p>
+        </div>
+        <div class="about-image">
+          <img src="./Black and Ivory Modern Name YouTube Channel Art (2).png" alt="SSN Pictures Team">
+        </div>
+      </div>
+    </section>
+
+    <section id="films" class="section">
+      <h2 class="section-title">Our Films</h2>
+      <div class="films-grid">
+        <div class="film-card">
+          <img src="./GOETY.png" alt="GOETY Poster">
+          <div class="film-card-overlay">
+            <h3>GOETY</h3>
+            <div class="film-links">
+              <a href="https://youtu.be/NC9m6Ih0FUs" target="_blank">Teaser</a>
+              <a href="https://youtu.be/UCW2zcRmJzU" target="_blank">Watch Film</a>
+            </div>
+          </div>
+        </div>
+        <div class="film-card">
+          <img src="./91WhZ6qobAE-HD.jpg" alt="ANGER Poster">
+          <div class="film-card-overlay">
+            <h3>ANGER</h3>
+            <div class="film-links">
+              <a href="https://youtu.be/meNXyQITMtY?si=r-6MQt6bwoj_9K2A" target="_blank">Teaser</a>
+              <a href="https://youtu.be/91WhZ6qobAE?si=LebGs-eurAmkmZsR" target="_blank">Watch Film</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="section">
+        <h2 class="section-title">The Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <p>GOURAV SIDDARTH SIDDOJU</p>
+            </div>
+            <div class="team-member">
+                <p>SREETHAN</p>
+            </div>
+            <div class="team-member">
+                <p>VIGNESH</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-content">
+        <h2 class="section-title">Join Our Journey</h2>
+        <p>Subscribe to our YouTube channel and never miss a story worth watching. Follow us for behind-the-scenes content and updates on our latest projects.</p>
+        <div class="contact-buttons">
+            <a href="https://www.youtube.com/@ssnpictures" target="_blank" class="cta-button">Subscribe on YouTube</a>
+            <a href="mailto:gourav.siddu@gmail.com?subject=Inquiry%20from%20SSN%20Pictures%20Website" class="cta-button cta-button-secondary">Write Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 SSN PICTURES. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+    
+      const preloader = document.querySelector('.preloader');
+      gsap.to(preloader, {
+        opacity: 0,
+        duration: 1,
+        delay: 3.5, 
+        onComplete: () => preloader.style.display = 'none'
+      });
+
+      const header = document.querySelector('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+      
+      // HERO TITLE ANIMATION
+      gsap.from(".hero-title .char", {
+        y: 100,
+        opacity: 0,
+        stagger: 0.05,
+        duration: 1,
+        ease: "power3.out",
+        delay: 4
+      });
+      
+      gsap.from(".hero-subtitle", {
+          opacity: 0,
+          y: 20,
+          duration: 1,
+          delay: 4.5 
+      });
+      
+      function countUp(targetId, endVal, duration = 2) {
+          const target = document.getElementById(targetId);
+          const counter = { val: 0 };
+
+          gsap.to(counter, {
+              val: endVal,
+              duration: duration,
+              ease: "power2.out",
+              onUpdate: () => {
+                  target.innerText = Math.ceil(counter.val).toLocaleString();
+              }
+          });
+      }
+      
+      function getSubscriberCount() {
+          return 1500; 
+      }
+
+      ScrollTrigger.create({
+          trigger: "#stats",
+          start: "top 80%",
+          onEnter: () => {
+              const subscriberCount = getSubscriberCount();
+              countUp("films-count", 2);
+              countUp("team-count", 3);
+              countUp("subs-count", subscriberCount);
+          },
+          once: true
+      });
+      
+      gsap.from(".stat-item", {
+        scrollTrigger: {
+            trigger: "#stats",
+            start: "top 80%",
+        },
+        y: 50,
+        opacity: 0,
+        stagger: 0.2,
+        duration: 0.8
+      });
+
+      gsap.from("#about .about-text", {
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 80%",
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1
+      });
+      
+      gsap.from("#about .about-image", {
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 80%",
+        },
+        x: 100,
+        opacity: 0,
+        duration: 1
+      });
+
+      gsap.from(".film-card", {
+        scrollTrigger: {
+          trigger: "#films",
+          start: "top 80%",
+        },
+        y: 100,
+        opacity: 0,
+        stagger: 0.3,
+        duration: 1
+      });
+      
+      gsap.from(".team-member", {
+        scrollTrigger: {
+          trigger: "#team",
+          start: "top 80%",
+        },
+        y: 50,
+        opacity: 0,
+        stagger: 0.2,
+        duration: 0.8
+      });
+      
+      gsap.from("#contact .contact-content > *", {
+        scrollTrigger: {
+          trigger: "#contact",
+          start: "top 80%",
+        },
+        y: 50,
+        opacity: 0,
+        stagger: 0.3,
+        duration: 1
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+

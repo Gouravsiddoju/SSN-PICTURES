@@ -417,6 +417,174 @@
         display: none;
       }
     }
+
+    /* OpenScript Studio Showcase Section */
+    .openscript-section {
+      background: radial-gradient(circle at 50% 30%, rgba(58, 15, 52, 0.45) 0%, rgba(10, 10, 12, 0.95) 70%, #000000 100%);
+      position: relative;
+      border-top: 1px solid rgba(200, 90, 50, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 7rem 5%;
+    }
+
+    .openscript-card {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(58, 15, 52, 0.28) 50%, rgba(200, 90, 50, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 4rem 3rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 50px rgba(200, 90, 50, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .openscript-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(200, 90, 50, 0.45);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85), 0 0 60px rgba(200, 90, 50, 0.25);
+    }
+
+    .openscript-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1.3rem;
+      border-radius: 999px;
+      background: rgba(200, 90, 50, 0.15);
+      border: 1px solid rgba(200, 90, 50, 0.4);
+      color: #DE6B42;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .openscript-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #C85A32;
+      box-shadow: 0 0 10px #C85A32;
+      display: inline-block;
+    }
+
+    .openscript-logo-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      padding: 12px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .openscript-card:hover .openscript-logo-wrap {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .openscript-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .openscript-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.2rem;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: #FFFFFF;
+      margin-bottom: 0.4rem;
+    }
+
+    .openscript-tagline {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: 1.85rem;
+      color: #C85A32;
+      margin-bottom: 1.5rem;
+    }
+
+    .openscript-desc {
+      font-size: 1.15rem;
+      color: rgba(245, 245, 241, 0.85);
+      max-width: 720px;
+      line-height: 1.75;
+      margin-bottom: 2.2rem;
+    }
+
+    .openscript-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 2.8rem;
+      max-width: 800px;
+    }
+
+    .openscript-feature-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .openscript-feature-pill span {
+      color: #C85A32;
+      font-weight: bold;
+    }
+
+    .openscript-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #C85A32;
+      color: #FFFFFF;
+      padding: 1.1rem 3.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      border: 2px solid #C85A32;
+      box-shadow: 0 10px 30px rgba(200, 90, 50, 0.45);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .openscript-cta-btn:hover {
+      background: #DE6B42;
+      border-color: #DE6B42;
+      transform: scale(1.05);
+      box-shadow: 0 14px 40px rgba(200, 90, 50, 0.65);
+      color: #FFFFFF;
+    }
+
+    .openscript-note {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 1.2rem;
+      letter-spacing: 1px;
+      font-family: monospace;
+    }
+
   </style>
 </head>
 <body>
@@ -434,6 +602,7 @@
       <a href="#about">About</a>
       <a href="#films">Films</a>
       <a href="#team">Team</a>
+      <a href="#openscript">OpenScript</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -528,6 +697,39 @@
             <a href="https://www.youtube.com/@ssnpictures" target="_blank" class="cta-button">Subscribe on YouTube</a>
             <a href="mailto:gourav.siddu@gmail.com?subject=Inquiry%20from%20SSN%20Pictures%20Website" class="cta-button cta-button-secondary">Write Us</a>
         </div>
+      </div>
+    </section>
+
+    <!-- OpenScript Studio Section (Flagship Cinema Software by SSN Pictures) -->
+    <section id="openscript" class="section openscript-section">
+      <div class="openscript-card">
+        <div class="openscript-pill">
+          <span class="openscript-badge-dot"></span>
+          Flagship Cinema Software &bull; By SSN Pictures Lab
+        </div>
+
+        <div class="openscript-logo-wrap">
+          <img src="./openscript-logo.png" alt="OpenScript Studio Logo">
+        </div>
+
+        <h2 class="openscript-title">OPENSCRIPT STUDIO</h2>
+        <p class="openscript-tagline">Words that become Cinema.</p>
+
+        <p class="openscript-desc">
+          The frontier screenwriting engine engineered for modern filmmakers, writers rooms, and independent cinematic creators. Pure Fountain syntax, real-time multi-writer room telepresence, and deep production analytics.
+        </p>
+
+        <div class="openscript-features">
+          <div class="openscript-feature-pill"><span>&bull;</span> Fountain 1.1 Plain Text Native</div>
+          <div class="openscript-feature-pill"><span>&bull;</span> Real-Time Multi-Writer Telepresence</div>
+          <div class="openscript-feature-pill"><span>&bull;</span> Live Scene Pacing Telemetry</div>
+          <div class="openscript-feature-pill"><span>&bull;</span> Studio-Grade Vault Isolation</div>
+        </div>
+
+        <a href="./openscript/" target="_blank" rel="noopener noreferrer" class="openscript-cta-btn">
+          Explore OpenScript Studio &rarr;
+        </a>
+        <p class="openscript-note">openscript.ssnpictures.in &bull; Opens in a new tab</p>
       </div>
     </section>
   </main>
@@ -666,6 +868,17 @@
         opacity: 0,
         stagger: 0.3,
         duration: 1
+      });
+
+      gsap.from("#openscript .openscript-card", {
+        scrollTrigger: {
+          trigger: "#openscript",
+          start: "top 80%",
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
       });
     });
   </script>
